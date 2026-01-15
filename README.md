@@ -128,29 +128,60 @@ npm run preview
 
 ## Deployment
 
-### Vercel / Netlify / Other Platforms
+### Quick Deploy
 
-The build command is configured to work without requiring `tsc` separately. Vite handles TypeScript compilation automatically.
+The project includes configuration files for popular platforms:
+- **Vercel**: Uses `vercel.json` (auto-detected)
+- **Netlify**: Uses `netlify.toml` (auto-detected)
+
+### Manual Deployment Settings
 
 **Build Settings:**
-- **Build Command:** `cd client && npm install && npm run build`
+- **Build Command:** `cd client && npm ci && npm run build`
 - **Output Directory:** `client/dist`
-- **Install Command:** `npm install` (or `npm ci` for production)
+- **Install Command:** `cd client && npm ci`
+- **Node Version:** 18+ (specified in package.json)
+
+### Platform-Specific Instructions
 
 **For Vercel:**
-1. Connect your GitHub repository
-2. Root Directory: Leave as default (or set to `client` if deploying only frontend)
-3. Build Command: `npm run build` (from root) or `cd client && npm run build`
-4. Output Directory: `client/dist`
-5. Install Command: `npm install`
+1. Connect your GitHub repository to Vercel
+2. Vercel will auto-detect `vercel.json`
+3. If manual setup needed:
+   - Framework Preset: Vite
+   - Root Directory: `.` (root)
+   - Build Command: `cd client && npm ci && npm run build`
+   - Output Directory: `client/dist`
+   - Install Command: `cd client && npm ci`
 
 **For Netlify:**
-1. Connect your GitHub repository
-2. Base directory: `client`
-3. Build command: `npm run build`
-4. Publish directory: `dist`
+1. Connect your GitHub repository to Netlify
+2. Netlify will auto-detect `netlify.toml`
+3. If manual setup needed:
+   - Base directory: `client`
+   - Build command: `npm ci && npm run build`
+   - Publish directory: `dist`
 
-**Note:** Make sure `NODE_ENV=production` is set during build (most platforms do this automatically).
+**For Other Platforms:**
+```bash
+# Install dependencies
+cd client
+npm ci
+
+# Build
+npm run build
+
+# Output will be in client/dist
+```
+
+**Troubleshooting:**
+- If you get "command not found" (exit code 127):
+  - Ensure Node.js 18+ is installed
+  - Make sure you're running commands from the `client` directory
+  - Use `npm ci` instead of `npm install` for production builds
+  - Check that all dependencies are in `package.json`
+
+**Note:** `NODE_ENV=production` is automatically set by most platforms during build.
 
 ## Features in Demo Mode
 
