@@ -126,6 +126,32 @@ Preview the production build:
 npm run preview
 ```
 
+## Deployment
+
+### Vercel / Netlify / Other Platforms
+
+The build command is configured to work without requiring `tsc` separately. Vite handles TypeScript compilation automatically.
+
+**Build Settings:**
+- **Build Command:** `cd client && npm install && npm run build`
+- **Output Directory:** `client/dist`
+- **Install Command:** `npm install` (or `npm ci` for production)
+
+**For Vercel:**
+1. Connect your GitHub repository
+2. Root Directory: Leave as default (or set to `client` if deploying only frontend)
+3. Build Command: `npm run build` (from root) or `cd client && npm run build`
+4. Output Directory: `client/dist`
+5. Install Command: `npm install`
+
+**For Netlify:**
+1. Connect your GitHub repository
+2. Base directory: `client`
+3. Build command: `npm run build`
+4. Publish directory: `dist`
+
+**Note:** Make sure `NODE_ENV=production` is set during build (most platforms do this automatically).
+
 ## Features in Demo Mode
 
 - **Mock Authentication**: No real Google OAuth - just click to login
