@@ -1,0 +1,14 @@
+{
+  "name": "smile-for-hope",
+  "version": "1.0.0",
+  "description": "A web platform that rewards users for smiling - Frontend Only",
+  "scripts": {
+    "dev": "cd client && npm run dev",
+    "build": "cd client && npm run build",
+    "preview": "cd client && npm run preview",
+    "install:all": "npm install && cd client && npm install"
+  },
+  "keywords": ["smile", "rewards", "ai", "face-detection", "frontend"],
+  "author": "",
+  "license": "MIT"
+}
